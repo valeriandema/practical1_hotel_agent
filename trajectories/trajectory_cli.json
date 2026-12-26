@@ -1,0 +1,368 @@
+[
+  {
+    "agent": "react",
+    "query": "Скасуй бронювання HB-100002",
+    "thread_id": "react-guest-7",
+    "total_steps": 1,
+    "total_time_ms": 870,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Скасуй бронювання HB-100002",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "cancel_booking",
+            "args": {
+              "booking_id": "HB-100002"
+            },
+            "id": "call_06sY52cdiJKEsKnskFfZLcEg",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:45:50.445161+00:00",
+        "duration_ms": 870,
+        "elapsed_ms": 870
+      }
+    ]
+  },
+  {
+    "agent": "react",
+    "query": "approve",
+    "thread_id": "react-guest-7",
+    "total_steps": 3,
+    "total_time_ms": 1326,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "human_review",
+        "input": "Скасувати бронювання HB-100002 (люкс, заїзд 2026-12-28): штраф 4900 грн, повернення 9800 грн",
+        "output": "підтверджено",
+        "tool_calls": [
+          {
+            "name": "cancel_booking",
+            "args": {
+              "booking_id": "HB-100002"
+            },
+            "id": "call_06sY52cdiJKEsKnskFfZLcEg",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:45:57.402149+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 1
+      },
+      {
+        "step": 2,
+        "node": "risky_tools",
+        "input": "cancel_booking({'booking_id': 'HB-100002'})",
+        "output": "{\"status\": \"success\", \"data\": {\"booking_id\": \"HB-100002\", \"status\": \"скасовано\", \"days_before_check_in\": 2, \"paid_uah\": 14700, \"penalty_uah\": 4900, \"refund_uah\": 9800, \"rule\": \"до заїзду 1-2 дні: утримується вартість першої ночі\"}}",
+        "tool_calls": [
+          {
+            "name": "cancel_booking",
+            "args": {
+              "booking_id": "HB-100002"
+            },
+            "id": "call_06sY52cdiJKEsKnskFfZLcEg",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:45:57.404265+00:00",
+        "duration_ms": 2,
+        "elapsed_ms": 3
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "{\"status\": \"success\", \"data\": {\"booking_id\": \"HB-100002\", \"status\": \"скасовано\", \"days_before_check_in\": 2, \"paid_uah\": 14700, \"penalty_uah\": 4900, \"refund_uah\": 9800, \"rule\": \"до заїзду 1-2 дні: утримується вартість першої ночі\"}}",
+        "output": "Бронювання HB-100002 скасовано. Згідно з правилами, оскільки до заїзду залишалося 1-2 дні, утримується вартість першої ночі (штраф — 4900 грн). Вам буде повернуто 9800 грн із 14700 грн, які були сплачені. \n\nЯкщо потрібна додаткова інформація або допомога — звертайтеся!",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:45:58.727135+00:00",
+        "duration_ms": 1322,
+        "elapsed_ms": 1326
+      }
+    ]
+  },
+  {
+    "agent": "react",
+    "query": "Забронюй комфорт на двох з 2027-01-15 на 2 ночі без сніданку",
+    "thread_id": "react-guest-8",
+    "total_steps": 3,
+    "total_time_ms": 1923,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Забронюй комфорт на двох з 2027-01-15 на 2 ночі без сніданку",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "check_availability",
+            "args": {
+              "room_type": "комфорт",
+              "check_in": "2027-01-15",
+              "nights": 2,
+              "guests": 2,
+              "breakfast": false
+            },
+            "id": "call_zyw9YdSJr89mSIq7AcGhKVuZ",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:46:02.323508+00:00",
+        "duration_ms": 962,
+        "elapsed_ms": 962
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "check_availability({'room_type': 'комфорт', 'check_in': '2027-01-15', 'nights': 2, 'guests': 2, 'breakfast': False})",
+        "output": "{\"status\": \"success\", \"data\": {\"room_type\": \"комфорт\", \"check_in\": \"2027-01-15\", \"check_out\": \"2027-01-17\", \"nights\": 2, \"guests\": 2, \"breakfast\": false, \"available_rooms\": 6, \"price_per_night_uah\": 2600, \"total_price_uah\": 5200}}",
+        "tool_calls": [
+          {
+            "name": "check_availability",
+            "args": {
+              "room_type": "комфорт",
+              "check_in": "2027-01-15",
+              "nights": 2,
+              "guests": 2,
+              "breakfast": false
+            },
+            "id": "call_zyw9YdSJr89mSIq7AcGhKVuZ",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:46:02.325952+00:00",
+        "duration_ms": 2,
+        "elapsed_ms": 964
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "{\"status\": \"success\", \"data\": {\"room_type\": \"комфорт\", \"check_in\": \"2027-01-15\", \"check_out\": \"2027-01-17\", \"nights\": 2, \"guests\": 2, \"breakfast\": false, \"available_rooms\": 6, \"price_per_night_uah\": 2600, \"total_price_uah\": 5200}}",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "book_room",
+            "args": {
+              "room_type": "комфорт",
+              "check_in": "2027-01-15",
+              "nights": 2,
+              "guests": 2,
+              "breakfast": false
+            },
+            "id": "call_K6yZpDetHUyEOnQXeTi2eeeN",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:46:03.284750+00:00",
+        "duration_ms": 958,
+        "elapsed_ms": 1923
+      }
+    ]
+  },
+  {
+    "agent": "react",
+    "query": "reject",
+    "thread_id": "react-guest-8",
+    "total_steps": 2,
+    "total_time_ms": 1134,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "human_review",
+        "input": "Забронювати номер 'комфорт' з 2027-01-15 на 2 ноч., гостей: 2: з картки буде списано 5200 грн",
+        "output": "відхилено: гість передумав",
+        "tool_calls": [
+          {
+            "name": "book_room",
+            "args": {
+              "room_type": "комфорт",
+              "check_in": "2027-01-15",
+              "nights": 2,
+              "guests": 2,
+              "breakfast": false
+            },
+            "id": "call_K6yZpDetHUyEOnQXeTi2eeeN",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:46:06.048978+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 1
+      },
+      {
+        "step": 2,
+        "node": "agent",
+        "input": "{\"status\": \"error\", \"error\": \"Дію відхилено людиною. Причина: гість передумав\"}",
+        "output": "Бронювання номера \"комфорт\" на двох з 15 січня 2027 року на 2 ночі без сніданку не виконано, оскільки дію було відхилено людиною (гість передумав). Якщо ви все ж бажаєте забронювати цей номер, будь ласка, повідомте мене ще раз.",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:46:07.182234+00:00",
+        "duration_ms": 1133,
+        "elapsed_ms": 1134
+      }
+    ]
+  },
+  {
+    "agent": "plan_execute",
+    "query": "Скільки коштує стандарт на двох з 2027-01-15 на 2 ночі і о котрій годині заселення?",
+    "thread_id": "plan-guest-9",
+    "total_steps": 11,
+    "total_time_ms": 7152,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "planner",
+        "input": "Скільки коштує стандарт на двох з 2027-01-15 на 2 ночі і о котрій годині заселення?",
+        "output": "Дізнатися вартість стандартного номера на двох з 2027-01-15 на 2 ночі та час заселення. | План: ['check_availability: Перевірити наявність і ціну стандартного номера на 2 особи з 2027-01-15 на 2 ночі.', 'search_knowledge: Знайти в базі знань правила готелю щодо часу заселення.']",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:46:16.254597+00:00",
+        "duration_ms": 1295,
+        "elapsed_ms": 1295
+      },
+      {
+        "step": 2,
+        "node": "agent",
+        "input": "Виконай один крок плану і коротко повідом його результат.\nІнших кроків не виконуй.\n\nЗапит гостя: Скільки коштує стандарт на двох з 2027-01-15 на 2 ночі і о котрій годині заселення?\nРезультати попередніх кроків:\n(ще немає)\nКрок, який треба виконати: check_availability: Перевірити наявність і ціну стандартного номера на 2 особи з 2027-01-15 на 2 ночі.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "check_availability",
+            "args": {
+              "room_type": "стандарт",
+              "check_in": "2027-01-15",
+              "nights": 2,
+              "guests": 2
+            },
+            "id": "call_xG5zYBE1UWy9xzX4xARFBQYS",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:46:17.214571+00:00",
+        "duration_ms": 959,
+        "elapsed_ms": 2255
+      },
+      {
+        "step": 3,
+        "node": "tools",
+        "input": "check_availability({'room_type': 'стандарт', 'check_in': '2027-01-15', 'nights': 2, 'guests': 2})",
+        "output": "{\"status\": \"success\", \"data\": {\"room_type\": \"стандарт\", \"check_in\": \"2027-01-15\", \"check_out\": \"2027-01-17\", \"nights\": 2, \"guests\": 2, \"breakfast\": false, \"available_rooms\": 10, \"price_per_night_uah\": 1800, \"total_price_uah\": 3600}}",
+        "tool_calls": [
+          {
+            "name": "check_availability",
+            "args": {
+              "room_type": "стандарт",
+              "check_in": "2027-01-15",
+              "nights": 2,
+              "guests": 2
+            },
+            "id": "call_xG5zYBE1UWy9xzX4xARFBQYS",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:46:17.216934+00:00",
+        "duration_ms": 2,
+        "elapsed_ms": 2258
+      },
+      {
+        "step": 4,
+        "node": "agent",
+        "input": "{\"status\": \"success\", \"data\": {\"room_type\": \"стандарт\", \"check_in\": \"2027-01-15\", \"check_out\": \"2027-01-17\", \"nights\": 2, \"guests\": 2, \"breakfast\": false, \"available_rooms\": 10, \"price_per_night_uah\": 1800, \"total_price_uah\": 3600}}",
+        "output": "Стандартний номер на двох з 15 січня 2027 року на 2 ночі коштує 3600 грн.",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:46:18.117986+00:00",
+        "duration_ms": 901,
+        "elapsed_ms": 3159
+      },
+      {
+        "step": 5,
+        "node": "executor",
+        "input": "check_availability: Перевірити наявність і ціну стандартного номера на 2 особи з 2027-01-15 на 2 ночі.",
+        "output": "Стандартний номер на двох з 15 січня 2027 року на 2 ночі коштує 3600 грн.",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:46:18.121353+00:00",
+        "duration_ms": 3,
+        "elapsed_ms": 3162
+      },
+      {
+        "step": 6,
+        "node": "replanner",
+        "input": "Залишились кроки: ['search_knowledge: Знайти в базі знань правила готелю щодо часу заселення.']",
+        "output": "continue: Гість запитав не лише про ціну, а й про час заселення. Інформацію про ціну вже надано, але для відповіді на питання про час заселення потрібно знайти цю інформацію в базі знань. Крок, що залишився, є релевантним і потрібен для повної відповіді.",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:46:19.048029+00:00",
+        "duration_ms": 926,
+        "elapsed_ms": 4089
+      },
+      {
+        "step": 7,
+        "node": "agent",
+        "input": "Виконай один крок плану і коротко повідом його результат.\nІнших кроків не виконуй.\n\nЗапит гостя: Скільки коштує стандарт на двох з 2027-01-15 на 2 ночі і о котрій годині заселення?\nРезультати попередніх кроків:\n1. check_availability: Перевірити наявність і ціну стандартного номера на 2 особи з 2027-01-15 на 2 ночі. -> Стандартний номер на двох з 15 січня 2027 року на 2 ночі коштує 3600 грн.\nКрок, який треба виконати: search_knowledge: Знайти в базі знань правила готелю щодо часу заселення.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "час заселення"
+            },
+            "id": "call_mrVS7coVyUurkVMbmllaldPA",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:46:19.930286+00:00",
+        "duration_ms": 882,
+        "elapsed_ms": 4971
+      },
+      {
+        "step": 8,
+        "node": "tools",
+        "input": "search_knowledge({'query': 'час заселення'})",
+        "output": "{\"status\": \"success\", \"data\": {\"query\": \"час заселення\", \"documents\": [\"Заселення і виселення: заселення з 14:00, виселення до 12:00. Для заселення потрібен паспорт або документ у застосунку Дія. Рецепція працює цілодобово, багаж можна безкоштовно залишити в камері зберігання.\", \"Ранній заїзд і пізній виїзд: ранній заїзд з 8:00 коштує 50% вартості однієї ночі, пізній виїзд до 18:00 - теж 50%, після 18:00 оплачується повна ніч. Послуга надається лише за наявності вільного номера, її треба узгодити з рецепцією заздалегідь.\", \"Знижки: при бронюванні від 7 ночей діє знижка 10% на всю вартість проживання. Постійним гостям, які мають п'ять і більше завершених бронювань, безкоштовно надається пізній виїзд до 14:00. Знижки не сумуються з акційними пропозиціями.\"]}}",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "час заселення"
+            },
+            "id": "call_mrVS7coVyUurkVMbmllaldPA",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:46:20.311667+00:00",
+        "duration_ms": 381,
+        "elapsed_ms": 5352
+      },
+      {
+        "step": 9,
+        "node": "agent",
+        "input": "{\"status\": \"success\", \"data\": {\"query\": \"час заселення\", \"documents\": [\"Заселення і виселення: заселення з 14:00, виселення до 12:00. Для заселення потрібен паспорт або документ у застосунку Дія. Рецепція працює цілодобово, багаж можна безкоштовно залишити в камері зберігання.\", \"Ранній заїзд і пізній виїзд: ранній заїзд з 8:00 коштує 50% вартості однієї ночі, пізній виїзд до 18:00 - теж 50%, після 18:00 оплачується повна ніч. Послуга надається лише за наявності вільного номера, її треба узгодити з рецепцією заздалегідь.\", \"Знижки: при бронюванні від 7 ночей діє знижка 10% на всю вартість проживання. Постійним гостям, які мають п'ять і більше завершених бронювань, безкоштовно надається пізній виїзд до 14:00. Знижки не сумуються з акційними пропозиціями.\"]}}",
+        "output": "Час заселення в готелі — з 14:00.",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:46:21.206976+00:00",
+        "duration_ms": 895,
+        "elapsed_ms": 6248
+      },
+      {
+        "step": 10,
+        "node": "executor",
+        "input": "search_knowledge: Знайти в базі знань правила готелю щодо часу заселення.",
+        "output": "Час заселення в готелі — з 14:00.",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:46:21.210362+00:00",
+        "duration_ms": 3,
+        "elapsed_ms": 6251
+      },
+      {
+        "step": 11,
+        "node": "finalize",
+        "input": "складання відповіді",
+        "output": "Стандартний номер на двох з 15 січня 2027 року на 2 ночі коштує 3600 грн. Заселення можливе з 14:00.",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:46:22.111479+00:00",
+        "duration_ms": 901,
+        "elapsed_ms": 7152
+      }
+    ]
+  }
+]

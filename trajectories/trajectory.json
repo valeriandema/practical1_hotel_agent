@@ -1,0 +1,286 @@
+[
+  {
+    "agent": "react",
+    "query": "Які в мене підтверджені бронювання?",
+    "thread_id": "react-demo",
+    "total_steps": 3,
+    "total_time_ms": 3506,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Які в мене підтверджені бронювання?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "list_bookings",
+            "args": {
+              "status": "підтверджено"
+            },
+            "id": "call_L3aAHfL45KXyGxNVCgJB66yu",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:03.590821+00:00",
+        "duration_ms": 2033,
+        "elapsed_ms": 2033
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "list_bookings({'status': 'підтверджено'})",
+        "output": "{\"status\": \"success\", \"data\": [{\"booking_id\": \"HB-100001\", \"room_type\": \"стандарт\", \"check_in\": \"2027-01-05\", \"check_out\": \"2027-01-07\", \"nights\": 2, \"guests\": 2, \"breakfast\": false, \"status\": \"підтверджено\", \"paid_uah\": 3600}, {\"booking_id\": \"HB-100002\", \"room_type\": \"люкс\", \"check_in\": \"2026-12-28\", \"check_out\": \"2026-12-31\", \"nights\": 3, \"guests\": 2, \"breakfast\": true, \"status\": \"підтверджено\", \"paid_uah\": 14700}, {\"booking_id\": \"HB-100003\", \"room_type\": \"комфорт\", \"check_in\": \"2026-12-26\", \"check_out\": \"2026-12-27\", \"nights\": 1, \"guests\": 1, \"breakfast\": false, \"status\": \"підтверджено\", \"paid_uah\": 2600}]}",
+        "tool_calls": [
+          {
+            "name": "list_bookings",
+            "args": {
+              "status": "підтверджено"
+            },
+            "id": "call_L3aAHfL45KXyGxNVCgJB66yu",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:03.593381+00:00",
+        "duration_ms": 2,
+        "elapsed_ms": 2035
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "{\"status\": \"success\", \"data\": [{\"booking_id\": \"HB-100001\", \"room_type\": \"стандарт\", \"check_in\": \"2027-01-05\", \"check_out\": \"2027-01-07\", \"nights\": 2, \"guests\": 2, \"breakfast\": false, \"status\": \"підтверджено\", \"paid_uah\": 3600}, {\"booking_id\": \"HB-100002\", \"room_type\": \"люкс\", \"check_in\": \"2026-12-28\", \"check_out\": \"2026-12-31\", \"nights\": 3, \"guests\": 2, \"breakfast\": true, \"status\": \"підтверджено\", \"paid_uah\": 14700}, {\"booking_id\": \"HB-100003\", \"room_type\": \"комфорт\", \"check_in\": \"2026-12-26\", \"check_out\": \"2026-12-27\", \"nights\": 1, \"guests\": 1, \"breakfast\": false, \"status\": \"підтверджено\", \"paid_uah\": 2600}]}",
+        "output": "У вас є такі підтверджені бронювання:\n\n1. HB-100001: номер стандарт, заїзд 5 січня 2027, виїзд 7 січня 2027, 2 ночі, 2 гості, без сніданку, сплачено 3600 грн.\n2. HB-100002: номер люкс, заїзд 28 грудня 2026, виїзд 31 грудня 2026, 3 ночі, 2 гості, зі сніданком, сплачено 14700 грн.\n3. HB-100003: номер комфорт, заїзд 26 грудня 2026, виїзд 27 грудня 2026, 1 ніч, 1 гість, без сніданку, сплачено 2600 грн.\n\nЯкщо потрібна детальніша інформація або бажаєте змінити чи скасувати бронювання — повідомте, будь ласка.",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:43:05.064215+00:00",
+        "duration_ms": 1470,
+        "elapsed_ms": 3506
+      }
+    ]
+  },
+  {
+    "agent": "react",
+    "query": "Скільки мені повернуть, якщо я скасую кожне з них?",
+    "thread_id": "react-demo",
+    "total_steps": 3,
+    "total_time_ms": 2858,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Скільки мені повернуть, якщо я скасую кожне з них?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "calculate_refund",
+            "args": {
+              "booking_id": "HB-100001"
+            },
+            "id": "call_LtgPAUQ6YVzengD30ikRHaot",
+            "type": "tool_call"
+          },
+          {
+            "name": "calculate_refund",
+            "args": {
+              "booking_id": "HB-100002"
+            },
+            "id": "call_vBHkjIZAZ0crQOWYUIolXIKn",
+            "type": "tool_call"
+          },
+          {
+            "name": "calculate_refund",
+            "args": {
+              "booking_id": "HB-100003"
+            },
+            "id": "call_iG3gUytJHGre54vedlGJ2JQN",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:06.353435+00:00",
+        "duration_ms": 1281,
+        "elapsed_ms": 1281
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "calculate_refund({'booking_id': 'HB-100001'}); calculate_refund({'booking_id': 'HB-100002'}); calculate_refund({'booking_id': 'HB-100003'})",
+        "output": "{\"status\": \"success\", \"data\": {\"booking_id\": \"HB-100001\", \"room_type\": \"стандарт\", \"check_in\": \"2027-01-05\", \"days_before_check_in\": 10, \"paid_uah\": 3600, \"penalty_uah\": 0, \"refund_uah\": 3600, \"rule\": \"безкоштовне скасування: до заїзду 3 дні або більше\"}}\n{\"status\": \"success\", \"data\": {\"booking_id\": \"HB-100002\", \"room_type\": \"люкс\", \"check_in\": \"2026-12-28\", \"days_before_check_in\": 2, \"paid_uah\": 14700, \"penalty_uah\": 4900, \"refund_uah\": 9800, \"rule\": \"до заїзду 1-2 дні: утримується вартість першої ночі\"}}\n{\"status\": \"success\", \"data\": {\"booking_id\": \"HB-100003\", \"room_type\": \"комфорт\", \"check_in\": \"2026-12-26\", \"days_before_check_in\": 0, \"paid_uah\": 2600, \"penalty_uah\": 2600, \"refund_uah\": 0, \"rule\": \"день заїзду або пізніше: кошти не повертаються\"}}",
+        "tool_calls": [
+          {
+            "name": "calculate_refund",
+            "args": {
+              "booking_id": "HB-100001"
+            },
+            "id": "call_LtgPAUQ6YVzengD30ikRHaot",
+            "type": "tool_call"
+          },
+          {
+            "name": "calculate_refund",
+            "args": {
+              "booking_id": "HB-100002"
+            },
+            "id": "call_vBHkjIZAZ0crQOWYUIolXIKn",
+            "type": "tool_call"
+          },
+          {
+            "name": "calculate_refund",
+            "args": {
+              "booking_id": "HB-100003"
+            },
+            "id": "call_iG3gUytJHGre54vedlGJ2JQN",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:06.355868+00:00",
+        "duration_ms": 2,
+        "elapsed_ms": 1283
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "{\"status\": \"success\", \"data\": {\"booking_id\": \"HB-100003\", \"room_type\": \"комфорт\", \"check_in\": \"2026-12-26\", \"days_before_check_in\": 0, \"paid_uah\": 2600, \"penalty_uah\": 2600, \"refund_uah\": 0, \"rule\": \"день заїзду або пізніше: кошти не повертаються\"}}",
+        "output": "Ось суми повернення у разі скасування кожного бронювання:\n\n1. HB-100001 (стандарт, заїзд 5 січня 2027): повернуть 3600 грн (безкоштовне скасування, оскільки до заїзду більше 3 днів).\n2. HB-100002 (люкс, заїзд 28 грудня 2026): повернуть 9800 грн (утримується вартість першої ночі — 4900 грн, оскільки до заїзду 2 дні).\n3. HB-100003 (комфорт, заїзд 26 грудня 2026): повернення не буде, оскільки скасування в день заїзду.\n\nЯкщо бажаєте скасувати якесь із бронювань, повідомте, будь ласка, його номер.",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:43:07.930860+00:00",
+        "duration_ms": 1574,
+        "elapsed_ms": 2858
+      }
+    ]
+  },
+  {
+    "agent": "react",
+    "query": "Чи можна приїхати з собакою і о котрій годині заселення?",
+    "thread_id": "react-demo",
+    "total_steps": 3,
+    "total_time_ms": 3497,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Чи можна приїхати з собакою і о котрій годині заселення?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "чи можна з собакою"
+            },
+            "id": "call_MrjFRDNbSi4CwR0h3CIo2cSb",
+            "type": "tool_call"
+          },
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "о котрій заселення"
+            },
+            "id": "call_eClVr19SkJtyngW04aFPiaUX",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:09.193937+00:00",
+        "duration_ms": 1259,
+        "elapsed_ms": 1259
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "search_knowledge({'query': 'чи можна з собакою'}); search_knowledge({'query': 'о котрій заселення'})",
+        "output": "{\"status\": \"success\", \"data\": {\"query\": \"чи можна з собакою\", \"documents\": [\"Тварини: проживання з тваринами дозволене лише в номерах 'стандарт' і 'комфорт'. Приймаються собаки та коти вагою до 10 кг, не більше однієї тварини на номер, доплата 300 грн за ніч. У ресторан і басейн із тваринами заходити не можна.\", \"Куріння: у номерах і всіх приміщеннях готелю курити заборонено, зокрема електронні сигарети. Штраф за куріння в номері - 2000 грн. Місце для куріння є на терасі другого поверху.\", \"Діти: дитяче ліжечко для дітей до 3 років надається безкоштовно за попереднім запитом. Додаткове ліжко для дитини до 12 років коштує 400 грн за ніч і ставиться лише в номерах 'комфорт' і 'люкс'. Дитяча кімната з вихователем працює з 10:00 до 19:00.\"]}}\n{\"status\": \"success\", \"data\": {\"query\": \"о котрій заселення\", \"documents\": [\"Заселення і виселення: заселення з 14:00, виселення до 12:00. Для заселення потрібен паспорт або документ у застосунку Дія. Рецепція працює цілодобово, багаж можна безкоштовн",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "чи можна з собакою"
+            },
+            "id": "call_MrjFRDNbSi4CwR0h3CIo2cSb",
+            "type": "tool_call"
+          },
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "о котрій заселення"
+            },
+            "id": "call_eClVr19SkJtyngW04aFPiaUX",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:09.818794+00:00",
+        "duration_ms": 624,
+        "elapsed_ms": 1884
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "{\"status\": \"success\", \"data\": {\"query\": \"о котрій заселення\", \"documents\": [\"Заселення і виселення: заселення з 14:00, виселення до 12:00. Для заселення потрібен паспорт або документ у застосунку Дія. Рецепція працює цілодобово, багаж можна безкоштовно залишити в камері зберігання.\", \"Тварини: проживання з тваринами дозволене лише в номерах 'стандарт' і 'комфорт'. Приймаються собаки та коти вагою до 10 кг, не більше однієї тварини на номер, доплата 300 грн за ніч. У ресторан і басейн із тваринами заходити не можна.\", \"Куріння: у номерах і всіх приміщеннях готелю курити заборонено, зокрема електронні сигарети. Штраф за куріння в номері - 2000 грн. Місце для куріння є на терасі другого поверху.\"]}}",
+        "output": "Ви можете приїхати з собакою, якщо її вага до 10 кг (дозволено лише одну тварину на номер). Проживання з тваринами можливе тільки в номерах \"стандарт\" і \"комфорт\", доплата — 300 грн за ніч. У ресторан і басейн із тваринами заходити не можна.\n\nЗаселення в готель — з 14:00. Для заселення потрібен паспорт або документ у застосунку Дія. Рецепція працює цілодобово, багаж можна залишити в камері зберігання.",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:43:11.432162+00:00",
+        "duration_ms": 1613,
+        "elapsed_ms": 3497
+      }
+    ]
+  },
+  {
+    "agent": "react",
+    "query": "Чи є вільний комфорт на двох з 2027-01-15 на 3 ночі зі сніданком і скільки це коштує?",
+    "thread_id": "react-demo",
+    "total_steps": 3,
+    "total_time_ms": 2344,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Чи є вільний комфорт на двох з 2027-01-15 на 3 ночі зі сніданком і скільки це коштує?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "check_availability",
+            "args": {
+              "room_type": "комфорт",
+              "check_in": "2027-01-15",
+              "nights": 3,
+              "guests": 2,
+              "breakfast": true
+            },
+            "id": "call_UWDhHir4pKUdIbsqd7bq3nhI",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:12.614664+00:00",
+        "duration_ms": 1177,
+        "elapsed_ms": 1177
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "check_availability({'room_type': 'комфорт', 'check_in': '2027-01-15', 'nights': 3, 'guests': 2, 'breakfast': True})",
+        "output": "{\"status\": \"success\", \"data\": {\"room_type\": \"комфорт\", \"check_in\": \"2027-01-15\", \"check_out\": \"2027-01-18\", \"nights\": 3, \"guests\": 2, \"breakfast\": true, \"available_rooms\": 6, \"price_per_night_uah\": 2600, \"total_price_uah\": 9900}}",
+        "tool_calls": [
+          {
+            "name": "check_availability",
+            "args": {
+              "room_type": "комфорт",
+              "check_in": "2027-01-15",
+              "nights": 3,
+              "guests": 2,
+              "breakfast": true
+            },
+            "id": "call_UWDhHir4pKUdIbsqd7bq3nhI",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:12.616823+00:00",
+        "duration_ms": 2,
+        "elapsed_ms": 1179
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "{\"status\": \"success\", \"data\": {\"room_type\": \"комфорт\", \"check_in\": \"2027-01-15\", \"check_out\": \"2027-01-18\", \"nights\": 3, \"guests\": 2, \"breakfast\": true, \"available_rooms\": 6, \"price_per_night_uah\": 2600, \"total_price_uah\": 9900}}",
+        "output": "Так, на дати з 15 по 18 січня 2027 року є вільні номери \"комфорт\" для двох гостей зі сніданком. Вартість проживання за 3 ночі становить 9900 грн (ціна за ніч — 2600 грн, включаючи сніданки).\n\nЯкщо бажаєте забронювати цей номер, повідомте, будь ласка.",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:43:13.781308+00:00",
+        "duration_ms": 1164,
+        "elapsed_ms": 2344
+      }
+    ]
+  }
+]

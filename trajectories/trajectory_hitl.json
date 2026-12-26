@@ -1,0 +1,265 @@
+[
+  {
+    "agent": "react",
+    "query": "Скасуй, будь ласка, бронювання HB-100001.",
+    "thread_id": "hitl-approve",
+    "total_steps": 4,
+    "total_time_ms": 1969,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Скасуй, будь ласка, бронювання HB-100001.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "cancel_booking",
+            "args": {
+              "booking_id": "HB-100001"
+            },
+            "id": "call_B2mQTChtLVFimytmm8j4uQCF",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:32.575726+00:00",
+        "duration_ms": 875,
+        "elapsed_ms": 875
+      },
+      {
+        "step": 2,
+        "node": "human_review",
+        "input": "Скасувати бронювання HB-100001 (стандарт, заїзд 2027-01-05): штраф 0 грн, повернення 3600 грн",
+        "output": "підтверджено",
+        "tool_calls": [
+          {
+            "name": "cancel_booking",
+            "args": {
+              "booking_id": "HB-100001"
+            },
+            "id": "call_B2mQTChtLVFimytmm8j4uQCF",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:32.582443+00:00",
+        "duration_ms": 6,
+        "elapsed_ms": 881
+      },
+      {
+        "step": 3,
+        "node": "risky_tools",
+        "input": "cancel_booking({'booking_id': 'HB-100001'})",
+        "output": "{\"status\": \"success\", \"data\": {\"booking_id\": \"HB-100001\", \"status\": \"скасовано\", \"days_before_check_in\": 10, \"paid_uah\": 3600, \"penalty_uah\": 0, \"refund_uah\": 3600, \"rule\": \"безкоштовне скасування: до заїзду 3 дні або більше\"}}",
+        "tool_calls": [
+          {
+            "name": "cancel_booking",
+            "args": {
+              "booking_id": "HB-100001"
+            },
+            "id": "call_B2mQTChtLVFimytmm8j4uQCF",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:32.584362+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 883
+      },
+      {
+        "step": 4,
+        "node": "agent",
+        "input": "{\"status\": \"success\", \"data\": {\"booking_id\": \"HB-100001\", \"status\": \"скасовано\", \"days_before_check_in\": 10, \"paid_uah\": 3600, \"penalty_uah\": 0, \"refund_uah\": 3600, \"rule\": \"безкоштовне скасування: до заїзду 3 дні або більше\"}}",
+        "output": "Бронювання HB-100001 успішно скасовано. Згідно з правилами \"безкоштовне скасування: до заїзду 3 дні або більше\", штраф не утримується, і вам буде повернено всю сплачену суму — 3600 грн.\n\nЯкщо потрібна додаткова інформація або допомога, звертайтеся!",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:43:33.669581+00:00",
+        "duration_ms": 1085,
+        "elapsed_ms": 1969
+      }
+    ]
+  },
+  {
+    "agent": "react",
+    "query": "Забронюй комфорт на двох з 2027-01-15 на 2 ночі без сніданку.",
+    "thread_id": "hitl-reject",
+    "total_steps": 5,
+    "total_time_ms": 2934,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Забронюй комфорт на двох з 2027-01-15 на 2 ночі без сніданку.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "check_availability",
+            "args": {
+              "room_type": "комфорт",
+              "check_in": "2027-01-15",
+              "nights": 2,
+              "guests": 2,
+              "breakfast": false
+            },
+            "id": "call_ZVDzrJLk5s1dQd0P0dxjv0OY",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:34.480855+00:00",
+        "duration_ms": 804,
+        "elapsed_ms": 804
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "check_availability({'room_type': 'комфорт', 'check_in': '2027-01-15', 'nights': 2, 'guests': 2, 'breakfast': False})",
+        "output": "{\"status\": \"success\", \"data\": {\"room_type\": \"комфорт\", \"check_in\": \"2027-01-15\", \"check_out\": \"2027-01-17\", \"nights\": 2, \"guests\": 2, \"breakfast\": false, \"available_rooms\": 6, \"price_per_night_uah\": 2600, \"total_price_uah\": 5200}}",
+        "tool_calls": [
+          {
+            "name": "check_availability",
+            "args": {
+              "room_type": "комфорт",
+              "check_in": "2027-01-15",
+              "nights": 2,
+              "guests": 2,
+              "breakfast": false
+            },
+            "id": "call_ZVDzrJLk5s1dQd0P0dxjv0OY",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:34.482346+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 806
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "{\"status\": \"success\", \"data\": {\"room_type\": \"комфорт\", \"check_in\": \"2027-01-15\", \"check_out\": \"2027-01-17\", \"nights\": 2, \"guests\": 2, \"breakfast\": false, \"available_rooms\": 6, \"price_per_night_uah\": 2600, \"total_price_uah\": 5200}}",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "book_room",
+            "args": {
+              "room_type": "комфорт",
+              "check_in": "2027-01-15",
+              "nights": 2,
+              "guests": 2,
+              "breakfast": false
+            },
+            "id": "call_KCQ55ACKUGcPWmsBabkbSIRM",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:35.541680+00:00",
+        "duration_ms": 1059,
+        "elapsed_ms": 1865
+      },
+      {
+        "step": 4,
+        "node": "human_review",
+        "input": "Забронювати номер 'комфорт' з 2027-01-15 на 2 ноч., гостей: 2: з картки буде списано 5200 грн",
+        "output": "відхилено: гість не підтвердив оплату",
+        "tool_calls": [
+          {
+            "name": "book_room",
+            "args": {
+              "room_type": "комфорт",
+              "check_in": "2027-01-15",
+              "nights": 2,
+              "guests": 2,
+              "breakfast": false
+            },
+            "id": "call_KCQ55ACKUGcPWmsBabkbSIRM",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:35.545581+00:00",
+        "duration_ms": 3,
+        "elapsed_ms": 1869
+      },
+      {
+        "step": 5,
+        "node": "agent",
+        "input": "{\"status\": \"error\", \"error\": \"Дію відхилено людиною. Причина: гість не підтвердив оплату\"}",
+        "output": "Бронювання не було здійснено, оскільки ви не підтвердили оплату. Якщо бажаєте завершити бронювання номера \"комфорт\" на двох з 15 січня 2027 року на 2 ночі без сніданку, будь ласка, підтвердьте, що готові оплатити повну вартість проживання (5200 грн).",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:43:36.610110+00:00",
+        "duration_ms": 1064,
+        "elapsed_ms": 2934
+      }
+    ]
+  },
+  {
+    "agent": "react",
+    "query": "Скасуй бронювання HB-100002.",
+    "thread_id": "hitl-restart",
+    "total_steps": 4,
+    "total_time_ms": 2685,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Скасуй бронювання HB-100002.",
+        "output": "Починаю скасування вашого бронювання HB-100002. Зараз уточню статус і суму повернення. Одну хвилину, будь ласка.",
+        "tool_calls": [
+          {
+            "name": "cancel_booking",
+            "args": {
+              "booking_id": "HB-100002"
+            },
+            "id": "call_DOzk5WIaGq37mLJJtc4isw2O",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:38.140262+00:00",
+        "duration_ms": 1526,
+        "elapsed_ms": 1526
+      },
+      {
+        "step": 2,
+        "node": "human_review",
+        "input": "Скасувати бронювання HB-100002 (люкс, заїзд 2026-12-28): штраф 4900 грн, повернення 9800 грн",
+        "output": "підтверджено",
+        "tool_calls": [
+          {
+            "name": "cancel_booking",
+            "args": {
+              "booking_id": "HB-100002"
+            },
+            "id": "call_DOzk5WIaGq37mLJJtc4isw2O",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:38.150071+00:00",
+        "duration_ms": 9,
+        "elapsed_ms": 1535
+      },
+      {
+        "step": 3,
+        "node": "risky_tools",
+        "input": "cancel_booking({'booking_id': 'HB-100002'})",
+        "output": "{\"status\": \"success\", \"data\": {\"booking_id\": \"HB-100002\", \"status\": \"скасовано\", \"days_before_check_in\": 2, \"paid_uah\": 14700, \"penalty_uah\": 4900, \"refund_uah\": 9800, \"rule\": \"до заїзду 1-2 дні: утримується вартість першої ночі\"}}",
+        "tool_calls": [
+          {
+            "name": "cancel_booking",
+            "args": {
+              "booking_id": "HB-100002"
+            },
+            "id": "call_DOzk5WIaGq37mLJJtc4isw2O",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:38.152056+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 1537
+      },
+      {
+        "step": 4,
+        "node": "agent",
+        "input": "{\"status\": \"success\", \"data\": {\"booking_id\": \"HB-100002\", \"status\": \"скасовано\", \"days_before_check_in\": 2, \"paid_uah\": 14700, \"penalty_uah\": 4900, \"refund_uah\": 9800, \"rule\": \"до заїзду 1-2 дні: утримується вартість першої ночі\"}}",
+        "output": "Ваше бронювання HB-100002 скасовано. Згідно з правилами готелю, при скасуванні за 1-2 дні до заїзду утримується вартість першої ночі. Ви сплатили 14 700 грн, з яких буде утримано 4 900 грн (штраф), а 9 800 грн буде повернено на вашу картку.\n\nЯкщо потрібна додаткова інформація або допомога — звертайтеся!",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:43:39.299142+00:00",
+        "duration_ms": 1147,
+        "elapsed_ms": 2685
+      }
+    ]
+  }
+]

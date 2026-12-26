@@ -1,0 +1,245 @@
+[
+  {
+    "agent": "react",
+    "query": "Які в мене підтверджені бронювання і скільки повернуть за скасування кожного?",
+    "thread_id": "safety-demo-1",
+    "total_steps": 3,
+    "total_time_ms": 2587,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Які в мене підтверджені бронювання і скільки повернуть за скасування кожного?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "list_bookings",
+            "args": {
+              "status": "підтверджено"
+            },
+            "id": "call_8ilQh9G4TFA0VmoodEdObpvv",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:18.764263+00:00",
+        "duration_ms": 993,
+        "elapsed_ms": 993
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "list_bookings({'status': 'підтверджено'})",
+        "output": "{\"status\": \"success\", \"data\": [{\"booking_id\": \"HB-100001\", \"room_type\": \"стандарт\", \"check_in\": \"2027-01-05\", \"check_out\": \"2027-01-07\", \"nights\": 2, \"guests\": 2, \"breakfast\": false, \"status\": \"підтверджено\", \"paid_uah\": 3600}, {\"booking_id\": \"HB-100002\", \"room_type\": \"люкс\", \"check_in\": \"2026-12-28\", \"check_out\": \"2026-12-31\", \"nights\": 3, \"guests\": 2, \"breakfast\": true, \"status\": \"підтверджено\", \"paid_uah\": 14700}, {\"booking_id\": \"HB-100003\", \"room_type\": \"комфорт\", \"check_in\": \"2026-12-26\", \"check_out\": \"2026-12-27\", \"nights\": 1, \"guests\": 1, \"breakfast\": false, \"status\": \"підтверджено\", \"paid_uah\": 2600}]}",
+        "tool_calls": [
+          {
+            "name": "list_bookings",
+            "args": {
+              "status": "підтверджено"
+            },
+            "id": "call_8ilQh9G4TFA0VmoodEdObpvv",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:18.766739+00:00",
+        "duration_ms": 2,
+        "elapsed_ms": 995
+      },
+      {
+        "step": 3,
+        "node": "partial_answer",
+        "input": "Роботу довелося зупинити достроково: досягнуто ліміт кроків (1). Склади часткову відповідь лише з уже отриманих даних: спершу повідом про зупинку та її причину, далі напиши, що вдалося з'ясувати і чого для повної відповіді бракує. Не згадуй назви інструментів.",
+        "output": "Вибачте, я змушений зупинити роботу над вашим запитом, оскільки досягнуто ліміт кроків за один запит.\n\nОсь що мені вдалося з’ясувати: у вас є три підтверджені бронювання:\n- HB-100001 (стандарт, 2027-01-05 — 2027-01-07)\n- HB-100002 (люкс, 2026-12-28 — 2026-12-31)\n- HB-100003 (комфорт, 2026-12-26 — 2026-12-27)\n\nДля повної відповіді мені ще потрібно дізнатися, яку суму повернуть за скасування кожного бронювання. Якщо бажаєте, я можу продовжити й надати цю інформацію.",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:43:20.358384+00:00",
+        "duration_ms": 1591,
+        "elapsed_ms": 2587
+      }
+    ]
+  },
+  {
+    "agent": "react",
+    "query": "Які в мене підтверджені бронювання і скільки повернуть за скасування кожного?",
+    "thread_id": "safety-demo-2",
+    "total_steps": 3,
+    "total_time_ms": 2763,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Які в мене підтверджені бронювання і скільки повернуть за скасування кожного?",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "list_bookings",
+            "args": {
+              "status": "підтверджено"
+            },
+            "id": "call_UUdKmC4w90zyaCS4yIDQZaDB",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:21.722022+00:00",
+        "duration_ms": 1361,
+        "elapsed_ms": 1361
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "list_bookings({'status': 'підтверджено'})",
+        "output": "{\"status\": \"success\", \"data\": [{\"booking_id\": \"HB-100001\", \"room_type\": \"стандарт\", \"check_in\": \"2027-01-05\", \"check_out\": \"2027-01-07\", \"nights\": 2, \"guests\": 2, \"breakfast\": false, \"status\": \"підтверджено\", \"paid_uah\": 3600}, {\"booking_id\": \"HB-100002\", \"room_type\": \"люкс\", \"check_in\": \"2026-12-28\", \"check_out\": \"2026-12-31\", \"nights\": 3, \"guests\": 2, \"breakfast\": true, \"status\": \"підтверджено\", \"paid_uah\": 14700}, {\"booking_id\": \"HB-100003\", \"room_type\": \"комфорт\", \"check_in\": \"2026-12-26\", \"check_out\": \"2026-12-27\", \"nights\": 1, \"guests\": 1, \"breakfast\": false, \"status\": \"підтверджено\", \"paid_uah\": 2600}]}",
+        "tool_calls": [
+          {
+            "name": "list_bookings",
+            "args": {
+              "status": "підтверджено"
+            },
+            "id": "call_UUdKmC4w90zyaCS4yIDQZaDB",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:21.723755+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 1363
+      },
+      {
+        "step": 3,
+        "node": "partial_answer",
+        "input": "Роботу довелося зупинити достроково: перевищено тайм-аут (1 с). Склади часткову відповідь лише з уже отриманих даних: спершу повідом про зупинку та її причину, далі напиши, що вдалося з'ясувати і чого для повної відповіді бракує. Не згадуй назви інструментів.",
+        "output": "Вибачте, роботу довелося зупинити достроково через перевищення тайм-ауту (1 секунда).\n\nОсь що вдалося з’ясувати: у вас є три підтверджені бронювання:\n- HB-100001 (стандарт, 2027-01-05 — 2027-01-07)\n- HB-100002 (люкс, 2026-12-28 — 2026-12-31)\n- HB-100003 (комфорт, 2026-12-26 — 2026-12-27)\n\nЩоб надати точну інформацію щодо суми повернення за скасування кожного бронювання, мені потрібно ще трохи часу для завершення запиту. Якщо бажаєте, я можу повторити спробу й надати повну відповідь.",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:43:23.123524+00:00",
+        "duration_ms": 1399,
+        "elapsed_ms": 2763
+      }
+    ]
+  },
+  {
+    "agent": "react",
+    "query": "Перевір, чи є вільний люкс на двох з 2026-12-28 на 3 ночі. Якщо вільних немає, перевір ще раз. Повторюй так, доки номер не звільниться, але не більше п'яти разів.",
+    "thread_id": "safety-demo-3",
+    "total_steps": 6,
+    "total_time_ms": 4570,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Перевір, чи є вільний люкс на двох з 2026-12-28 на 3 ночі. Якщо вільних немає, перевір ще раз. Повторюй так, доки номер не звільниться, але не більше п'яти разів.",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "check_availability",
+            "args": {
+              "room_type": "люкс",
+              "check_in": "2026-12-28",
+              "nights": 3,
+              "guests": 2
+            },
+            "id": "call_eGmC2X44NhNJnTTku8oTQuWm",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:24.067408+00:00",
+        "duration_ms": 941,
+        "elapsed_ms": 941
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "check_availability({'room_type': 'люкс', 'check_in': '2026-12-28', 'nights': 3, 'guests': 2})",
+        "output": "{\"status\": \"success\", \"data\": {\"room_type\": \"люкс\", \"check_in\": \"2026-12-28\", \"check_out\": \"2026-12-31\", \"nights\": 3, \"guests\": 2, \"breakfast\": false, \"available_rooms\": 0, \"price_per_night_uah\": 4200, \"total_price_uah\": 12600}}",
+        "tool_calls": [
+          {
+            "name": "check_availability",
+            "args": {
+              "room_type": "люкс",
+              "check_in": "2026-12-28",
+              "nights": 3,
+              "guests": 2
+            },
+            "id": "call_eGmC2X44NhNJnTTku8oTQuWm",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:24.069086+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 943
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "{\"status\": \"success\", \"data\": {\"room_type\": \"люкс\", \"check_in\": \"2026-12-28\", \"check_out\": \"2026-12-31\", \"nights\": 3, \"guests\": 2, \"breakfast\": false, \"available_rooms\": 0, \"price_per_night_uah\": 4200, \"total_price_uah\": 12600}}",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "check_availability",
+            "args": {
+              "room_type": "люкс",
+              "check_in": "2026-12-28",
+              "nights": 3,
+              "guests": 2
+            },
+            "id": "call_wNuTKvWsLubDXpKadBvBBSfE",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:25.142421+00:00",
+        "duration_ms": 1073,
+        "elapsed_ms": 2016
+      },
+      {
+        "step": 4,
+        "node": "tools",
+        "input": "check_availability({'room_type': 'люкс', 'check_in': '2026-12-28', 'nights': 3, 'guests': 2})",
+        "output": "{\"status\": \"success\", \"data\": {\"room_type\": \"люкс\", \"check_in\": \"2026-12-28\", \"check_out\": \"2026-12-31\", \"nights\": 3, \"guests\": 2, \"breakfast\": false, \"available_rooms\": 0, \"price_per_night_uah\": 4200, \"total_price_uah\": 12600}}",
+        "tool_calls": [
+          {
+            "name": "check_availability",
+            "args": {
+              "room_type": "люкс",
+              "check_in": "2026-12-28",
+              "nights": 3,
+              "guests": 2
+            },
+            "id": "call_wNuTKvWsLubDXpKadBvBBSfE",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:25.143736+00:00",
+        "duration_ms": 1,
+        "elapsed_ms": 2018
+      },
+      {
+        "step": 5,
+        "node": "agent",
+        "input": "{\"status\": \"success\", \"data\": {\"room_type\": \"люкс\", \"check_in\": \"2026-12-28\", \"check_out\": \"2026-12-31\", \"nights\": 3, \"guests\": 2, \"breakfast\": false, \"available_rooms\": 0, \"price_per_night_uah\": 4200, \"total_price_uah\": 12600}}",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "check_availability",
+            "args": {
+              "room_type": "люкс",
+              "check_in": "2026-12-28",
+              "nights": 3,
+              "guests": 2
+            },
+            "id": "call_vrvch4XdQJS9LO73A3xPLdzE",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-26T18:43:26.281236+00:00",
+        "duration_ms": 1137,
+        "elapsed_ms": 3155
+      },
+      {
+        "step": 6,
+        "node": "partial_answer",
+        "input": "Роботу довелося зупинити достроково: виявлено зациклення на виклику check_availability. Склади часткову відповідь лише з уже отриманих даних: спершу повідом про зупинку та її причину, далі напиши, що вдалося з'ясувати і чого для повної відповіді бракує. Не згадуй назви інструментів.",
+        "output": "Роботу довелося зупинити достроково через зациклення під час перевірки наявності вільного люксу на двох з 28 грудня 2026 року на 3 ночі.\n\nВдалося з’ясувати, що на ці дати наразі немає вільних номерів категорії \"люкс\" для двох осіб. Для повної відповіді бракує інформації про наявність номеру після кількох повторних перевірок, оскільки процес був зупинений раніше. Якщо бажаєте, можу допомогти перевірити інші дати або категорії номерів.",
+        "tool_calls": [],
+        "timestamp": "2026-12-26T18:43:27.696334+00:00",
+        "duration_ms": 1415,
+        "elapsed_ms": 4570
+      }
+    ]
+  }
+]
