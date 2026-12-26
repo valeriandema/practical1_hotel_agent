@@ -201,7 +201,7 @@ class ReplanDecision(BaseModel):
 
 ### База знань і agentic RAG
 
-`domain/knowledge.py` створює в ChromaDB колекцію `hotel_rules` (`PersistentClient`, тека `chroma_db/`) із 12 документів: заселення і виселення, ранній заїзд і пізній виїзд, скасування, оплата, діти, тварини, сніданок, паркінг, куріння, знижки, трансфер, типи номерів. `search_knowledge` повертає три найближчі документи.
+`domain/knowledge.py` створює в ChromaDB колекцію `hotel_rules` (`PersistentClient`, папка `chroma_db/`) із 12 документів: заселення і виселення, ранній заїзд і пізній виїзд, скасування, оплата, діти, тварини, сніданок, паркінг, куріння, знижки, трансфер, типи номерів. `search_knowledge` повертає три найближчі документи.
 
 Окремого кроку «пошук» у графі немає: `search_knowledge` — один з інструментів, і модель сама вирішує, коли він потрібен.
 
@@ -228,14 +228,14 @@ class ReplanDecision(BaseModel):
 
 Потрібен Python 3.11 або новіший (перевіряв на 3.13).
 
-1. Перейти в теку проєкту: `cd practical_assignment`.
+1. Перейти в папку проєкту: `cd practical1_hotel_agent`.
 2. Створити й активувати віртуальне оточення: `python3 -m venv .venv`, далі `source .venv/bin/activate` (Windows: `.venv\Scripts\activate`).
 3. Встановити залежності: `pip install -r requirements.txt`.
 4. Налаштувати ключ: `cp .env.example .env` і вписати свій `OPENAI_API_KEY`. Модель задається там само: `LLM_MODEL=gpt-4.1`.
 5. Запустити тести: `pytest -v`.
 6. Поставити агенту запитання: `python main.py ask "Які в мене підтверджені бронювання?"`.
 
-Файл `agent_state.db` і тека `chroma_db/` створюються самі при першому запуску. Для бази знань 12 документів проходять через embeddings, тому ключ потрібен і тут.
+Файл `agent_state.db` і папка `chroma_db/` створюються самі при першому запуску. Для бази знань 12 документів проходять через embeddings, тому ключ потрібен і тут.
 
 | Команда | Що показує | Потрібен ключ |
 |---|---|---|
@@ -251,7 +251,7 @@ class ReplanDecision(BaseModel):
 | `python -m demo.demo_fallback` | запасний пошук, коли ChromaDB недоступна | так |
 | `python -m demo.demo_graphs` | Mermaid-діаграми обох графів | так |
 
-`demo_graphs` модель не викликає, але без ключа не створюється клієнт OpenAI. Демо з агентом пишуть журнали в теку `trajectories/`: `demo_react` — у `trajectory.json`, решта — у `trajectory_*.json`.
+`demo_graphs` модель не викликає, але без ключа не створюється клієнт OpenAI. Демо з агентом пишуть журнали в папку `trajectories/`: `demo_react` — у `trajectory.json`, решта — у `trajectory_*.json`.
 
 ## 6. Приклади використання
 
@@ -422,7 +422,7 @@ plan-hitl   ['continue', 'continue']
 
 | № | Вимога | Код | Чим перевірити |
 |---|---|---|---|
-| 1 | Структурований код, коментарі українською | модулі по теках `domain/`, `agents/`, `demo/`, `tests/` | структура в розділі 11 |
+| 1 | Структурований код, коментарі українською | модулі по папках `domain/`, `agents/`, `demo/`, `tests/` | структура в розділі 11 |
 | 2 | Інструменти з Pydantic v2, обробка помилок, `{status, data/error}` | `domain/schemas.py`, `domain/tools.py`: 5 доменних інструментів і пошук у базі знань | `demo_tools` |
 | 3 | ReAct у LangGraph, `max_steps=10`, `timeout=120`, виявлення повторів, JSON-траєкторія | `agents/react_agent.py`, `agents/safety.py`, `agents/logger.py` | `demo_react`, `demo_safety`, `trajectories/trajectory.json` |
 | 4 | Plan-and-Execute, `Plan` і `ReplanDecision` через `with_structured_output` | `agents/plan_execute.py`, `agents/plan_schemas.py` | `demo_plan_execute` |
@@ -462,7 +462,7 @@ plan-hitl   ['continue', 'continue']
 ## 11. Структура файлів
 
 ```text
-practical_assignment/
+practical1_hotel_agent/
 ├── README.md
 ├── main.py                         # командний рядок агента
 ├── config.py                       # шляхи, модель, SqliteSaver

@@ -2,7 +2,7 @@
 
 Запуск: pytest tests/test_knowledge.py -v
 Ембединги OpenAI у тестах замінено простою локальною функцією,
-а база ChromaDB створюється в тимчасовій теці.
+а база ChromaDB створюється в тимчасовій папці.
 """
 
 import json
@@ -48,7 +48,7 @@ class FakeEmbedding(EmbeddingFunction):
 
 @pytest.fixture
 def local_base(monkeypatch, tmp_path):
-    """База знань у тимчасовій теці з локальними ембедингами."""
+    """База знань у тимчасовій папці з локальними ембедингами."""
     monkeypatch.setattr(knowledge, "CHROMA_PATH", tmp_path / "chroma_db")
     monkeypatch.setattr(knowledge, "make_embedding_function", FakeEmbedding)
     monkeypatch.setattr(knowledge, "_collection", None)

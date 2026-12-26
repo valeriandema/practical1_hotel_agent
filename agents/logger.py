@@ -79,7 +79,7 @@ class TrajectoryLogger:
         os.makedirs(os.path.dirname(filepath) or ".", exist_ok=True)
         with open(filepath, "w", encoding="utf-8") as f:
             json.dump(runs, f, ensure_ascii=False, indent=2)
-        shown = "/".join(Path(filepath).parts[-2:])  # тека і назва файлу
+        shown = "/".join(Path(filepath).parts[-2:])  # папка і назва файлу
         print(f"Траєкторію збережено: {shown} (запусків: {len(runs)})")
         self.clear()
 
